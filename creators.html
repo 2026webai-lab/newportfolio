@@ -51,6 +51,11 @@
   .btn{display:inline-block;padding:12px 24px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15.5px}
   .btn-main{background:var(--accent);color:#fff}
   .btn-sub{border:2px solid var(--accent);color:var(--accent)}
+  .proofbar{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 4px;padding:0}
+  .proofbar li{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 10px 8px}
+  .proofbar b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
+  .proofbar span{display:block;font-size:12px;color:var(--sub);line-height:1.35}
+  @media (max-width:640px){.proofbar{grid-template-columns:repeat(2,1fr)}}
   section{padding:34px 0 4px}
   h2{font-size:22px;font-weight:800;margin-bottom:13px}
   h2 .no{color:var(--seal);font-size:14px;font-weight:800;margin-right:8px;vertical-align:2px}
@@ -120,9 +125,15 @@
   <p class="avail">Our fee is charged to the brand side only and is always disclosed. <b>Guarantee: if we secure no creator at all, our fee is refunded in full.</b> A first consultation call (15–30 min, online) is free.</p>
 
   <div class="cta">
-    <a class="btn btn-main" href="#pricing">View pricing</a>
-    <a class="btn btn-sub" href="mailto:ichidaif@gmail.com">Email me</a>
+    <a class="btn btn-main" href="mailto:ichidaif@gmail.com">Email me — first call is free</a>
+    <a class="btn btn-sub" href="#pricing">View pricing</a>
   </div>
+  <ul class="proofbar">
+    <li><b>47</b><span>Japanese gadget &amp; tech creators in our outreach network</span></li>
+    <li><b>Long-form</b><span>YouTube reviews &amp; product-launch event invitations</span></li>
+    <li><b>GA4</b><span>Results measured and reported with Google Analytics</span></li>
+    <li><b>1 day</b><span>Replies within one business day, from Japan</span></li>
+  </ul>
   <p class="note">Other services: <a href="translation.html">Translation &amp; Localization</a> · <a href="index.html">Full portfolio</a></p>
 </header>
 
