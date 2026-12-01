@@ -759,7 +759,12 @@ strong{font-weight:700}
       <p class="eyebrow eyebrow--plain" data-en="HATTORI ICHIDAI — WEB MARKETING · SNS · VIDEO · AI AUTOMATION · LOCALIZATION">服部一大 — Webマーケティング・SNS運用・動画・AI自動化・翻訳</p><p class="hero__sub"><strong data-en="SNS Operations / Video / Web Production / AI Workflow Automation / Translation &amp; Localization (Worldwide ⇄ Native Japanese)">SNS運用・動画制作・Web制作・AI業務自動化・翻訳ローカライズ</strong></p>
       <h1 data-en="Always one step beyond AI.&lt;br&gt;From thorough analysis, through words, film and aesthetic sense — into a form that &lt;strong&gt;reaches customers worldwide.&lt;/strong&gt;">常にAIより一歩先へ。<br>徹底した分析から、言葉と映像と美的センスで、<br>世界中のお客様に<strong>届く形</strong>へ。</h1>
 <p class="hero__enline" lang="en">Web marketing for businesses of every kind — SNS operations, video, websites, AI automation and Japanese localization, delivered remotely worldwide. Hotels and tourism are a speciality, with specialist depth on the Japanese market.</p>
-      <p class="lead" data-en="Web marketing services for businesses in every industry — SNS operations, video production, website production, AI automation and Japanese localization — delivered remotely to clients worldwide. Specialising in the hotel and tourism industry, with deep expertise in the Japanese market.">あらゆる業種の企業向けウェブマーケティングサービス（SNS運営、動画制作、ウェブサイト制作、AI自動化、日本語ローカライズなど）を、世界中にリモートで提供。ホテル・観光業界を専門とし、特に日本市場に精通しています。</p>
+      <figure class="hero-art" style="position:relative;padding:0;margin:18px 0 6px">
+  <video id="escapeLoop" autoplay loop playsinline preload="auto" poster="escape-for-a-moment-poster.jpg" style="width:100%;height:auto;display:block;border-radius:16px" aria-label="ESCAPE FOR A MOMENT"><source src="escape-for-a-moment.mp4" type="video/mp4"></video>
+  <button type="button" id="escapeSoundBtn" aria-pressed="false" style="position:absolute;right:14px;bottom:42px;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:rgba(15,31,61,.55);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)">&#9834; 音を出す</button>
+  <figcaption style="margin-top:10px;font-size:13.5px;color:#4A5878" data-en="ESCAPE FOR A MOMENT — a concept PR film for hotels and resorts (looping, with sound)">ESCAPE FOR A MOMENT｜ホテル・リゾート向けPR動画コンセプト（音ありループ再生）</figcaption>
+</figure>
+<p class="lead" data-en="Web marketing services for businesses in every industry — SNS operations, video production, website production, AI automation and Japanese localization — delivered remotely to clients worldwide. Specialising in the hotel and tourism industry, with deep expertise in the Japanese market.">あらゆる業種の企業向けウェブマーケティングサービス（SNS運営、動画制作、ウェブサイト制作、AI自動化、日本語ローカライズなど）を、世界中にリモートで提供。ホテル・観光業界を専門とし、特に日本市場に精通しています。</p>
       
 <p class="hero__translink"><a href="translation.html" data-en="Looking for translation into native Japanese? View services, samples &amp; rates →">Translation &amp; Localization — Worldwide ⇄ Native Japanese →</a></p>
     </div>
@@ -773,11 +778,7 @@ strong{font-weight:700}
 <p class="certs-note certs-note--ig" data-en="Instagram (operated by me): 10,360 followers · single posts over 7,000 / 4,000 / 2,000 views">Instagram（自ら運用）：フォロワー 10,360・1投稿でビュー 7,000超え／4,000超え／2,000超え</p><p class="certs-note" data-en="The name on the certificates is spelled “HATTORI ICHIDI”; it is the same person as HATTORI ICHIDAI.">認定証上の氏名は「HATTORI ICHIDI」の綴りですが、同一人物（HATTORI ICHIDAI）です。</p>
     </aside>
   </div>
-<figure class="hero-art" style="position:relative">
-  <video id="escapeLoop" autoplay muted loop playsinline preload="auto" poster="escape-for-a-moment-poster.jpg" style="width:100%;height:auto;display:block;border-radius:16px" aria-label="ESCAPE FOR A MOMENT"><source src="escape-for-a-moment.mp4" type="video/mp4"></video>
-  <button type="button" id="escapeSoundBtn" aria-pressed="false" style="position:absolute;right:34px;bottom:52px;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:rgba(15,31,61,.55);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)">&#9834; 音を出す</button>
-  <figcaption style="margin-top:10px;font-size:13.5px;color:#4A5878" data-en="ESCAPE FOR A MOMENT — a concept PR film for hotels and resorts (looping, with sound)">ESCAPE FOR A MOMENT｜ホテル・リゾート向けPR動画コンセプト（音ありループ再生）</figcaption>
-</figure>
+
 <div style="max-width:1120px;margin:26px auto 10px;padding:0 20px"><div class="cta-row">
         <a class="btn btn--dark" href="#works-cards" data-en="View work &amp; samples">実績・サンプルを見る</a>
         <a class="btn btn--ghost" href="#contact" data-en="Get in touch">仕事を相談する</a>
@@ -1289,7 +1290,15 @@ strong{font-weight:700}
 </script>
 <script>/* 動画：HTML埋め込みの動画をBlob URLに変換して再生（端末差・データURI非対応を回避）。画面に入ったら自動再生（ミュート・ループ）、動かない場合は表紙＋再生ボタンを表示 */
 (function(){var mvs=document.querySelectorAll(".mv");if(!mvs.length)return;var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;function load(v){if(v.getAttribute("data-ready"))return;v.setAttribute("data-ready","1");var d=v.getAttribute("data-b64");function set(u){v.src=u;v.load();}try{fetch(d).then(function(r){return r.blob();}).then(function(b){set(URL.createObjectURL(b));}).catch(function(){set(d);});}catch(e){set(d);}}function play(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}mvs.forEach(function(mv){var v=mv.querySelector("video");v.muted=true;var inview=false,want=false;v.addEventListener("playing",function(){mv.classList.add("is-playing");});v.addEventListener("canplay",function(){if(want||(inview&&!reduce))play(v);});mv.addEventListener("click",function(){if(mv.classList.contains("is-playing"))return;want=true;load(v);if(v.readyState>=3)play(v);});if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){inview=e.isIntersecting;if(inview){load(v);if(!reduce&&v.readyState>=3)play(v);}else if(!v.paused){v.pause();}});},{threshold:0.25,rootMargin:"200px 0px"}).observe(mv);}else{load(v);}});})();</script><script>
-(function(){var v=document.getElementById('escapeLoop');var b=document.getElementById('escapeSoundBtn');if(!v||!b)return;b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.play();b.innerHTML='&#9834; 音を消す';b.setAttribute('aria-pressed','true');}else{b.innerHTML='&#9834; 音を出す';b.setAttribute('aria-pressed','false');}});})();
+(function(){var v=document.getElementById('escapeLoop');var b=document.getElementById('escapeSoundBtn');if(!v)return;
+function setBtn(){if(b){b.innerHTML=v.muted?'&#9834; 音を出す':'&#9834; 音を消す';b.setAttribute('aria-pressed',v.muted?'false':'true');}}
+v.muted=false;
+var p=v.play();
+if(p&&p.catch){p.then(function(){setBtn();}).catch(function(){v.muted=true;v.play();setBtn();
+var unlock=function(e){if(b&&e.target===b)return;v.muted=false;v.play();setBtn();window.removeEventListener('pointerdown',unlock);window.removeEventListener('keydown',unlock);window.removeEventListener('touchstart',unlock);};
+window.addEventListener('pointerdown',unlock);window.addEventListener('keydown',unlock);window.addEventListener('touchstart',unlock);});}
+if(b){b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted)v.play();setBtn();});}
+})();
 </script>
 </body>
 </html>
