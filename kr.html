@@ -47,23 +47,31 @@ body{margin:0;background:var(--bg);color:var(--navy);font-family:var(--font);fon
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
 a{color:inherit}
+img,video{max-width:100%;display:block}
 .container{width:min(1100px,100% - 48px);margin-inline:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 30px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 30px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s;cursor:pointer;font:inherit}
 .btn:hover{transform:translateY(-2px)}
 .btn--accent{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.28)}
 .btn--ghost{background:#fff;border-color:var(--line);color:var(--navy)}
 header.site{position:sticky;top:0;background:rgba(247,249,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-header.site .container{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+header.site .container{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
 .logo{font-family:var(--font-en);font-weight:800;letter-spacing:.02em;text-decoration:none}
 .logo span{color:var(--accent)}
-nav.main a{margin-left:22px;text-decoration:none;font-weight:500;font-size:15px}
-.hero{padding:84px 0 64px;text-align:left}
+nav.main{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-weight:500;font-size:15px}
+#langToggle{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;cursor:pointer}
+.hero{padding:72px 0 56px}
 .hero .kicker{font-family:var(--font-en);color:var(--accent);font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
 .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.3;font-weight:900;margin:16px 0 20px}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.lead{font-size:18px;color:var(--muted);max-width:760px}
 .hero .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
 .hero .who{margin-top:18px;font-size:15px;color:var(--muted)}
+.hero-img{margin-top:40px;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow)}
+.hero-img img{width:100%;height:auto}
+.media-video{border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow);background:#000}
+.media-video video{width:100%;height:auto}
+.caption{color:var(--muted);font-size:14px;margin-top:12px;text-align:center}
 section{padding:56px 0}
 .sec-title{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.4;margin-bottom:12px}
 .sec-sub{color:var(--muted);max-width:760px;margin-bottom:32px}
@@ -75,6 +83,8 @@ section{padding:56px 0}
 .card h3{font-size:19px;font-weight:700;margin-bottom:10px}
 .card p{color:var(--muted);font-size:15px}
 .card .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.card .card-img{border-radius:12px;overflow:hidden;margin-bottom:16px}
+.card .card-img img{width:100%;height:auto}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media(max-width:820px){.stats{grid-template-columns:1fr}}
 .stat{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px;text-align:center}
@@ -89,6 +99,9 @@ section{padding:56px 0}
 .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .step .no{font-family:var(--font-en);font-weight:800;color:var(--accent);font-size:20px}
 .step p{font-size:14px;color:var(--muted);margin-top:6px}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px;margin-bottom:14px;box-shadow:var(--shadow)}
+details.faq summary{font-weight:700;cursor:pointer;font-size:16px}
+details.faq p{color:var(--muted);font-size:15px;margin-top:10px}
 .contact{background:var(--navy);color:#fff;border-radius:var(--radius-xl);padding:44px;text-align:center}
 .contact h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;margin-bottom:12px}
 .contact p{opacity:.88}
@@ -102,10 +115,12 @@ footer a{color:var(--accent)}
   <div class="container">
     <a class="logo" href="https://2026webai-lab.github.io/newportfolio/">WING <span>LLC</span> · JAPAN</a>
     <nav class="main">
-      <a href="#service">서비스</a>
-      <a href="#price">요금</a>
-      <a href="#contact">문의</a>
-      <a href="https://2026webai-lab.github.io/newportfolio/">메인 포트폴리오</a>
+      <a href="#service" data-ko="서비스" data-ja="サービス">서비스</a>
+      <a href="#works" data-ko="영상 실적" data-ja="映像実績">영상 실적</a>
+      <a href="#price" data-ko="요금" data-ja="料金">요금</a>
+      <a href="#faq" data-ko="자주 묻는 질문" data-ja="よくある質問">자주 묻는 질문</a>
+      <a href="#contact" data-ko="문의" data-ja="お問い合わせ">문의</a>
+      <button id="langToggle" type="button">日本語</button>
     </nav>
   </div>
 </header>
@@ -113,30 +128,40 @@ footer a{color:var(--accent)}
 <div class="hero">
   <div class="container">
     <div class="kicker">For Korean Brands Entering Japan</div>
-    <h1>일본 시장 진출,<br><em>SNS</em>부터 시작하세요</h1>
-    <p class="lead">일본어 계정 개설부터 인스타그램·틱톡 운영, 틱톡 라이브 방송, 일본 크리에이터 소개까지. 일본 현지의 파트너가 처음부터 끝까지 맡습니다.</p>
+    <h1 data-ko="일본 시장 진출,<br><em>SNS</em>부터 시작하세요" data-ja="日本市場への進出は、<br><em>SNS</em>から始めましょう">일본 시장 진출,<br><em>SNS</em>부터 시작하세요</h1>
+    <p class="lead" data-ko="일본어 계정 개설부터 인스타그램·틱톡 운영, 틱톡 라이브 방송, 일본 크리에이터 소개까지. 일본 현지의 파트너가 처음부터 끝까지 맡습니다." data-ja="日本語アカウントの開設から、Instagram・TikTokの運用、TikTokライブ配信、日本のクリエイター紹介まで。日本の現地パートナーが最初から最後まで担当します。">일본어 계정 개설부터 인스타그램·틱톡 운영, 틱톡 라이브 방송, 일본 크리에이터 소개까지. 일본 현지의 파트너가 처음부터 끝까지 맡습니다.</p>
     <div class="cta">
-      <a class="btn btn--accent" href="#contact">무료 상담 문의하기</a>
-      <a class="btn btn--ghost" href="#service">서비스 보기</a>
+      <a class="btn btn--accent" href="#contact" data-ko="무료 상담 문의하기" data-ja="無料相談はこちら">무료 상담 문의하기</a>
+      <a class="btn btn--ghost" href="#works" data-ko="영상 실적 보기" data-ja="映像実績を見る">영상 실적 보기</a>
     </div>
-    <p class="who">합동회사 윙 (Wing LLC) 대표책임자 핫토리 이치다이 · 일본 치바현 거점, 완전 원격 대응</p>
+    <p class="who" data-ko="합동회사 윙 (Wing LLC) 대표책임자 핫토리 이치다이 · 일본 거점, 완전 원격 대응" data-ja="合同会社ウィング 代表責任者 服部一大 · 日本拠点、フルリモート対応">합동회사 윙 (Wing LLC) 대표책임자 핫토리 이치다이 · 일본 거점, 완전 원격 대응</p>
+    <div class="hero-img"><img src="kr-hero.webp" alt="Tokyo street, young Japanese consumers with smartphones"></div>
   </div>
 </div>
 
+<section style="padding-top:0">
+  <div class="container">
+    <div class="media-video">
+      <video src="tokyo-city-of-contrasts.mp4" poster="tokyo-city-of-contrasts-poster.jpg" autoplay muted loop playsinline></video>
+    </div>
+    <p class="caption" data-ko="도쿄의 거리를 담은 자체 제작 영상입니다. 일본 시청자에게 닿는 영상의 톤을 확인해 보세요." data-ja="東京の街を撮った自主制作映像です。日本の視聴者に届く映像のトーンをご確認ください。">도쿄의 거리를 담은 자체 제작 영상입니다. 일본 시청자에게 닿는 영상의 톤을 확인해 보세요.</p>
+  </div>
+</section>
+
 <section>
   <div class="container">
-    <h2 class="sec-title">이런 기업을 위한 페이지입니다</h2>
-    <p class="sec-sub">일본 진출 단계에 따라 시작 방법이 다릅니다. 어느 쪽이든 일본 현지의 받아줄 사람이 없어서 멈추는 일이 없도록 합니다.</p>
+    <h2 class="sec-title" data-ko="이런 기업을 위한 페이지입니다" data-ja="このような企業のためのページです">이런 기업을 위한 페이지입니다</h2>
+    <p class="sec-sub" data-ko="일본 진출 단계에 따라 시작 방법이 다릅니다. 어느 쪽이든, 일본 현지의 받아줄 사람이 없어서 멈추는 일이 없도록 합니다." data-ja="日本進出の段階によって、始め方が変わります。どちらの場合も、日本側の受け手がいなくて止まることがないようにします。">일본 진출 단계에 따라 시작 방법이 다릅니다. 어느 쪽이든, 일본 현지의 받아줄 사람이 없어서 멈추는 일이 없도록 합니다.</p>
     <div class="grid grid--2">
       <div class="card">
-        <span class="tag">아직 일본에 진출하지 않은 기업</span>
-        <h3>제로부터 시작하는 일본 진출</h3>
-        <p>일본어 계정이 아직 없어도 됩니다. 계정 개설, 첫 콘텐츠 제작, 출시 캠페인까지 한 번에 맡을 수 있습니다. 일본 소비자에게 맞는 기획으로 시작하므로, 시행착오에 드는 시간과 비용을 줄일 수 있습니다.</p>
+        <span class="tag" data-ko="아직 일본에 진출하지 않은 기업" data-ja="まだ日本に進出していない企業">아직 일본에 진출하지 않은 기업</span>
+        <h3 data-ko="제로부터 시작하는 일본 진출" data-ja="ゼロから始める日本進出">제로부터 시작하는 일본 진출</h3>
+        <p data-ko="일본어 계정이 아직 없어도 됩니다. 계정 개설, 첫 콘텐츠 제작, 출시 캠페인까지 한 번에 맡을 수 있습니다. 일본 소비자에게 맞는 기획으로 시작하므로 시행착오에 드는 시간과 비용을 줄일 수 있습니다." data-ja="日本語アカウントがまだなくても大丈夫です。アカウント開設から最初のコンテンツ制作、発売キャンペーンまで一括で対応できます。日本の消費者に合う企画で始めるため、試行錯誤にかかる時間とコストを減らせます。">일본어 계정이 아직 없어도 됩니다. 계정 개설, 첫 콘텐츠 제작, 출시 캠페인까지 한 번에 맡을 수 있습니다. 일본 소비자에게 맞는 기획으로 시작하므로 시행착오에 드는 시간과 비용을 줄일 수 있습니다.</p>
       </div>
       <div class="card">
-        <span class="tag">진출했지만 숫자가 늘지 않는 기업</span>
-        <h3>무료 진단부터 시작하는 운영 교체</h3>
-        <p>일본용 계정은 있는데 팔로워와 반응이 늘지 않는 경우, 원인은 대개 게시물의 형식이 일본 시청자와 맞지 않거나 분석 기반 기획이 돌지 않는 데 있습니다. 먼저 현재 계정을 무료로 진단해, 늘지 않는 원인과 늘리는 방법을 1페이지로 정리해 드립니다.</p>
+        <span class="tag" data-ko="진출했지만 숫자가 늘지 않는 기업" data-ja="進出したが数字が伸びない企業">진출했지만 숫자가 늘지 않는 기업</span>
+        <h3 data-ko="무료 진단부터 시작하는 운영 교체" data-ja="無料診断から始める運用の乗り換え">무료 진단부터 시작하는 운영 교체</h3>
+        <p data-ko="일본용 계정은 있는데 팔로워와 반응이 늘지 않는 경우, 원인은 대개 게시물의 형식이 일본 시청자와 맞지 않거나 분석 기반 기획이 돌지 않는 데 있습니다. 먼저 현재 계정을 무료로 진단해, 늘지 않는 원인과 늘리는 방법을 1페이지로 정리해 드립니다." data-ja="日本用アカウントはあるのにフォロワーと反応が伸びない場合、原因はたいてい投稿の型が日本の視聴者と合っていないか、分析ベースの企画が回っていないことにあります。まず現在のアカウントを無料で診断し、伸びない原因と伸ばし方を1ページにまとめてお渡しします。">일본용 계정은 있는데 팔로워와 반응이 늘지 않는 경우, 원인은 대개 게시물의 형식이 일본 시청자와 맞지 않거나 분석 기반 기획이 돌지 않는 데 있습니다. 먼저 현재 계정을 무료로 진단해, 늘지 않는 원인과 늘리는 방법을 1페이지로 정리해 드립니다.</p>
       </div>
     </div>
   </div>
@@ -144,23 +169,25 @@ footer a{color:var(--accent)}
 
 <section id="service">
   <div class="container">
-    <h2 class="sec-title">서비스</h2>
-    <p class="sec-sub">게시물을 만드는 대행이 아니라, 분석에서 기획을 시작하는 운영입니다. 게시물마다 노출수와 참여도를 읽고, 반응이 좋은 패턴을 다음 기획에 반영합니다.</p>
+    <h2 class="sec-title" data-ko="서비스" data-ja="サービス">서비스</h2>
+    <p class="sec-sub" data-ko="게시물을 만드는 대행이 아니라, 분석에서 기획을 시작하는 운영입니다. 게시물마다 노출수와 참여도를 읽고, 반응이 좋은 패턴을 다음 기획에 반영합니다." data-ja="投稿を作るだけの代行ではなく、分析から企画を始める運用です。投稿ごとに表示回数と反応を読み、伸びた型を次の企画に反映します。">게시물을 만드는 대행이 아니라, 분석에서 기획을 시작하는 운영입니다. 게시물마다 노출수와 참여도를 읽고, 반응이 좋은 패턴을 다음 기획에 반영합니다.</p>
     <div class="grid grid--3">
       <div class="card">
-        <span class="tag">기본</span>
-        <h3>SNS 운영 대행</h3>
-        <p>인스타그램과 틱톡의 숏폼 영상이 중심입니다. 분석과 최신 트렌드에서 기획해 주 3회 게시하고, 월간 리포트를 제공합니다. 계정 개설부터 맡을 수 있습니다.</p>
+        <span class="tag" data-ko="기본" data-ja="基本">기본</span>
+        <h3 data-ko="SNS 운영 대행" data-ja="SNS運用代行">SNS 운영 대행</h3>
+        <p data-ko="인스타그램과 틱톡의 숏폼 영상이 중심입니다. 분석과 최신 트렌드에서 기획해 주 3회 게시하고, 월간 리포트를 제공합니다. 계정 개설부터 맡을 수 있습니다." data-ja="InstagramとTikTokのショート動画が中心です。分析と最新トレンドから企画し、週3回投稿、月次レポートを提供します。アカウント開設から対応できます。">인스타그램과 틱톡의 숏폼 영상이 중심입니다. 분석과 최신 트렌드에서 기획해 주 3회 게시하고, 월간 리포트를 제공합니다. 계정 개설부터 맡을 수 있습니다.</p>
       </div>
       <div class="card">
-        <span class="tag">가장 큰 홍보 효과</span>
-        <h3>틱톡 라이브 방송</h3>
-        <p>일본 시청자에게 생방송으로 상품을 소개하고, 반응을 보면서 그 자리에서 소구 포인트를 바꿀 수 있습니다. 일본 시장에서는 가장 홍보 효과가 큰 방법입니다. 비용은 별도 견적입니다.</p>
+        <div class="card-img"><img src="kr-live.webp" alt="TikTok live streaming setup"></div>
+        <span class="tag" data-ko="가장 큰 홍보 효과" data-ja="最も大きな宣伝効果">가장 큰 홍보 효과</span>
+        <h3 data-ko="틱톡 라이브 방송" data-ja="TikTokライブ配信">틱톡 라이브 방송</h3>
+        <p data-ko="일본 시청자에게 생방송으로 상품을 소개하고, 반응을 보면서 그 자리에서 소구 포인트를 바꿀 수 있습니다. 일본 시장에서는 가장 홍보 효과가 큰 방법입니다. 비용은 별도 견적입니다." data-ja="日本の視聴者に生放送で商品を紹介し、反応を見ながらその場で訴求ポイントを変えられます。日本市場では最も宣伝効果の大きな方法です。費用は別途お見積もりです。">일본 시청자에게 생방송으로 상품을 소개하고, 반응을 보면서 그 자리에서 소구 포인트를 바꿀 수 있습니다. 일본 시장에서는 가장 홍보 효과가 큰 방법입니다. 비용은 별도 견적입니다.</p>
       </div>
       <div class="card">
-        <span class="tag">네트워크</span>
-        <h3>일본 크리에이터 소개</h3>
-        <p>일본 테크·가젯 크리에이터 47명과 네트워크를 구축하고 있으며, 실무 캠페인 조정을 통해 쌓은 관계입니다. 상품의 일본 출시 일정에 맞춰 소개 영상 출연 조정까지 대응할 수 있습니다.</p>
+        <div class="card-img"><img src="kr-studio.webp" alt="Creator filming a product video in a studio"></div>
+        <span class="tag" data-ko="네트워크" data-ja="ネットワーク">네트워크</span>
+        <h3 data-ko="일본 크리에이터 소개" data-ja="日本のクリエイター紹介">일본 크리에이터 소개</h3>
+        <p data-ko="일본 테크·가젯 크리에이터 47명과 네트워크를 구축하고 있으며, 실무 캠페인 조정을 통해 쌓은 관계입니다. 상품의 일본 출시 일정에 맞춰 소개 영상 출연 조정까지 대응할 수 있습니다." data-ja="日本のテック・ガジェット系クリエイター47名とネットワークを築いており、実務のキャンペーン調整を通じて築いた関係です。商品の日本発売スケジュールに合わせた紹介動画の出演調整まで対応できます。">일본 테크·가젯 크리에이터 47명과 네트워크를 구축하고 있으며, 실무 캠페인 조정을 통해 쌓은 관계입니다. 상품의 일본 출시 일정에 맞춰 소개 영상 출연 조정까지 대응할 수 있습니다.</p>
       </div>
     </div>
   </div>
@@ -168,28 +195,40 @@ footer a{color:var(--accent)}
 
 <section>
   <div class="container">
-    <h2 class="sec-title">실적</h2>
-    <p class="sec-sub">자체 계정으로 검증한 방법을, 고객 운영에 그대로 가져옵니다.</p>
+    <h2 class="sec-title" data-ko="실적" data-ja="実績">실적</h2>
+    <p class="sec-sub" data-ko="자체 계정으로 검증한 방법을 고객 운영에 그대로 가져옵니다." data-ja="自社アカウントで検証した方法を、そのままクライアント運用に持ち込みます。">자체 계정으로 검증한 방법을 고객 운영에 그대로 가져옵니다.</p>
     <div class="stats">
-      <div class="stat"><div class="num">7,000회</div><div class="lbl">인스타그램 게시물 1개 조회수</div></div>
-      <div class="stat"><div class="num">3,000명</div><div class="lbl">틱톡 시작 4주 만에 달성한 팔로워</div></div>
-      <div class="stat"><div class="num">47명</div><div class="lbl">일본 크리에이터 네트워크 (평균 구독자 약 12만 명, 영상 1편 평균 조회수 약 6만 회)</div></div>
+      <div class="stat"><div class="num" data-ko="7,000회" data-ja="7,000回">7,000회</div><div class="lbl" data-ko="인스타그램 게시물 1개 조회수" data-ja="Instagram 投稿1本の再生数">인스타그램 게시물 1개 조회수</div></div>
+      <div class="stat"><div class="num" data-ko="3,000명" data-ja="3,000人">3,000명</div><div class="lbl" data-ko="틱톡 시작 4주 만에 달성한 팔로워" data-ja="TikTok開始4週間で達成したフォロワー">틱톡 시작 4주 만에 달성한 팔로워</div></div>
+      <div class="stat"><div class="num" data-ko="47명" data-ja="47名">47명</div><div class="lbl" data-ko="일본 크리에이터 네트워크 (평균 구독자 약 12만 명, 영상 1편 평균 조회수 약 6만 회)" data-ja="日本のクリエイターネットワーク（平均登録者 約12万人、動画1本の平均再生数 約6万回）">일본 크리에이터 네트워크 (평균 구독자 약 12만 명, 영상 1편 평균 조회수 약 6만 회)</div></div>
     </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="container">
+    <h2 class="sec-title" data-ko="영상 제작 실적" data-ja="映像制作の実績">영상 제작 실적</h2>
+    <p class="sec-sub" data-ko="호텔·관광 분야의 영상 제작도 맡고 있습니다. 아래는 자체 제작한 호텔 소개 영상입니다." data-ja="ホテル・観光分野の映像制作も行っています。以下は自主制作したホテル紹介映像です。">호텔·관광 분야의 영상 제작도 맡고 있습니다. 아래는 자체 제작한 호텔 소개 영상입니다.</p>
+    <div class="media-video">
+      <video src="escape-for-a-moment.mp4" poster="escape-for-a-moment-poster.jpg" controls preload="none"></video>
+    </div>
+    <p class="caption" data-ko="ESCAPE FOR A MOMENT — 호텔·관광 기업을 위한 자체 제작 샘플 영상" data-ja="ESCAPE FOR A MOMENT — ホテル・観光向け自主制作サンプル映像">ESCAPE FOR A MOMENT — 호텔·관광 기업을 위한 자체 제작 샘플 영상</p>
   </div>
 </section>
 
 <section id="price">
   <div class="container">
-    <h2 class="sec-title">요금</h2>
-    <p class="sec-sub">요금은 단순합니다. 중간 마진 없이 일본 현지 파트너와 직접 계약합니다.</p>
+    <h2 class="sec-title" data-ko="요금" data-ja="料金">요금</h2>
+    <p class="sec-sub" data-ko="요금은 단순합니다. 중간 마진 없이 일본 현지 파트너와 직접 계약합니다." data-ja="料金はシンプルです。中間マージンなしで、日本の現地パートナーと直接契約します。">요금은 단순합니다. 중간 마진 없이 일본 현지 파트너와 직접 계약합니다.</p>
     <div class="price">
-      <div class="amount">월 80,000엔 <span style="font-size:18px;font-weight:700">/ 플랫폼 · 세금 포함</span></div>
+      <div class="amount" data-ko="월 80,000엔" data-ja="月額 80,000円">월 80,000엔</div>
+      <p style="color:var(--muted);margin-bottom:14px" data-ko="플랫폼 1개당 · 세금 포함" data-ja="プラットフォーム1つあたり・税込">플랫폼 1개당 · 세금 포함</p>
       <ul>
-        <li>초기 비용 없음</li>
-        <li>플랫폼 1개, 1개월부터 시작 가능</li>
-        <li>주 3회 게시와 월간 리포트 포함</li>
-        <li>틱톡 라이브 방송과 크리에이터 소개는 내용에 따라 별도 견적</li>
-        <li>이미 진출한 기업은 일본용 계정 무료 진단부터 시작 가능</li>
+        <li data-ko="초기 비용 없음" data-ja="初期費用なし">초기 비용 없음</li>
+        <li data-ko="플랫폼 1개, 1개월부터 시작 가능" data-ja="プラットフォーム1つ、1か月から開始可能">플랫폼 1개, 1개월부터 시작 가능</li>
+        <li data-ko="주 3회 게시와 월간 리포트 포함" data-ja="週3回投稿と月次レポート込み">주 3회 게시와 월간 리포트 포함</li>
+        <li data-ko="틱톡 라이브 방송과 크리에이터 소개는 내용에 따라 별도 견적" data-ja="TikTokライブ配信とクリエイター紹介は内容により別途見積もり">틱톡 라이브 방송과 크리에이터 소개는 내용에 따라 별도 견적</li>
+        <li data-ko="이미 진출한 기업은 일본용 계정 무료 진단부터 시작 가능" data-ja="進出済みの企業は日本用アカウントの無料診断から開始可能">이미 진출한 기업은 일본용 계정 무료 진단부터 시작 가능</li>
       </ul>
     </div>
   </div>
@@ -197,31 +236,70 @@ footer a{color:var(--accent)}
 
 <section>
   <div class="container">
-    <h2 class="sec-title">진행 방식</h2>
+    <h2 class="sec-title" data-ko="진행 방식" data-ja="進め方">진행 방식</h2>
     <div class="steps">
-      <div class="step"><div class="no">01</div><p>문의 — 일본어로도 한국어로도 연락 주시면 됩니다 (문서 대응)</p></div>
-      <div class="step"><div class="no">02</div><p>진단 또는 1페이지 제안서 — 진출 단계에 맞춰 무료로 보내드립니다</p></div>
-      <div class="step"><div class="no">03</div><p>계약 — 플랫폼과 시작 월을 정합니다</p></div>
-      <div class="step"><div class="no">04</div><p>운영 시작 — 주 3회 게시, 월간 리포트로 숫자를 공유합니다</p></div>
+      <div class="step"><div class="no">01</div><p data-ko="문의 — 일본어로도 한국어로도 연락 주시면 됩니다 (문서 대응)" data-ja="お問い合わせ — 日本語でも韓国語でもご連絡いただけます（文書対応）">문의 — 일본어로도 한국어로도 연락 주시면 됩니다 (문서 대응)</p></div>
+      <div class="step"><div class="no">02</div><p data-ko="진단 또는 1페이지 제안서 — 진출 단계에 맞춰 무료로 보내드립니다" data-ja="診断または1ページ提案書 — 進出段階に合わせて無料でお送りします">진단 또는 1페이지 제안서 — 진출 단계에 맞춰 무료로 보내드립니다</p></div>
+      <div class="step"><div class="no">03</div><p data-ko="계약 — 플랫폼과 시작 월을 정합니다" data-ja="契約 — プラットフォームと開始月を決めます">계약 — 플랫폼과 시작 월을 정합니다</p></div>
+      <div class="step"><div class="no">04</div><p data-ko="운영 시작 — 주 3회 게시, 월간 리포트로 숫자를 공유합니다" data-ja="運用開始 — 週3回投稿、月次レポートで数字を共有します">운영 시작 — 주 3회 게시, 월간 리포트로 숫자를 공유합니다</p></div>
     </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <h2 class="sec-title" data-ko="자주 묻는 질문" data-ja="よくある質問">자주 묻는 질문</h2>
+    <details class="faq">
+      <summary data-ko="일본어를 못해도 의뢰할 수 있나요?" data-ja="日本語ができなくても依頼できますか？">일본어를 못해도 의뢰할 수 있나요?</summary>
+      <p data-ko="네. 연락은 문서로 진행하며, 일본어 문안은 전부 당사에서 작성합니다. 한국어로 보내 주신 자료를 일본 시청자에게 맞는 표현으로 바꿔 게시합니다." data-ja="はい。やり取りは文書で行い、日本語の文案はすべて当方で作成します。韓国語でいただいた資料を、日本の視聴者に合う表現に変えて投稿します。">네. 연락은 문서로 진행하며, 일본어 문안은 전부 당사에서 작성합니다. 한국어로 보내 주신 자료를 일본 시청자에게 맞는 표현으로 바꿔 게시합니다.</p>
+    </details>
+    <details class="faq">
+      <summary data-ko="어떤 업종이 맞나요?" data-ja="どのような業種が合いますか？">어떤 업종이 맞나요?</summary>
+      <p data-ko="뷰티·의료·코스메·식품·관광 분야를 중심으로 대응하고 있습니다. 일본 소비자가 영상을 보고 비교하는 상품일수록 효과가 나옵니다." data-ja="美容・医療・コスメ・食品・観光の分野を中心に対応しています。日本の消費者が動画を見て比較する商品ほど、効果が出ます。">뷰티·의료·코스메·식품·관광 분야를 중심으로 대응하고 있습니다. 일본 소비자가 영상을 보고 비교하는 상품일수록 효과가 나옵니다.</p>
+    </details>
+    <details class="faq">
+      <summary data-ko="계약 기간은 정해져 있나요?" data-ja="契約期間は決まっていますか？">계약 기간은 정해져 있나요?</summary>
+      <p data-ko="1개월부터 시작할 수 있습니다. 숫자를 보면서 계속할지 판단하시면 됩니다." data-ja="1か月から開始できます。数字を見ながら継続を判断していただけます。">1개월부터 시작할 수 있습니다. 숫자를 보면서 계속할지 판단하시면 됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary data-ko="라이브 방송만 따로 의뢰할 수 있나요?" data-ja="ライブ配信だけを別に依頼できますか？">라이브 방송만 따로 의뢰할 수 있나요?</summary>
+      <p data-ko="가능합니다. 라이브 방송과 크리에이터 소개는 내용에 따라 별도 견적으로 안내합니다." data-ja="可能です。ライブ配信とクリエイター紹介は、内容により別途お見積もりでご案内します。">가능합니다. 라이브 방송과 크리에이터 소개는 내용에 따라 별도 견적으로 안내합니다.</p>
+    </details>
   </div>
 </section>
 
 <section id="contact">
   <div class="container">
     <div class="contact">
-      <h2>먼저 1페이지 제안서부터 받아보세요</h2>
-      <p>귀사의 일본 진출 단계에 맞춘 제안서를 보내드립니다. 이미 진출한 기업은 현재 계정의 무료 진단도 가능합니다.</p>
-      <a class="btn" href="mailto:hattoriichidai@gmail.com">hattoriichidai@gmail.com 으로 문의</a>
+      <h2 data-ko="먼저 1페이지 제안서부터 받아보세요" data-ja="まず1ページ提案書からお受け取りください">먼저 1페이지 제안서부터 받아보세요</h2>
+      <p data-ko="귀사의 일본 진출 단계에 맞춘 제안서를 보내드립니다. 이미 진출한 기업은 현재 계정의 무료 진단도 가능합니다." data-ja="貴社の日本進出の段階に合わせた提案書をお送りします。進出済みの企業は、現在のアカウントの無料診断も可能です。">귀사의 일본 진출 단계에 맞춘 제안서를 보내드립니다. 이미 진출한 기업은 현재 계정의 무료 진단도 가능합니다.</p>
+      <a class="btn" href="mailto:hattoriichidai@gmail.com" data-ko="hattoriichidai@gmail.com 으로 문의" data-ja="hattoriichidai@gmail.com へ問い合わせ">hattoriichidai@gmail.com 으로 문의</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="container">
-    합동회사 윙 (Wing LLC) · 대표책임자 핫토리 이치다이 (HATTORI ICHIDAI)<br>
-    <a href="https://2026webai-lab.github.io/newportfolio/">메인 포트폴리오 (일본어)</a> · <a href="https://2026webai-lab.github.io/newportfolio/en.html">English</a>
+    <span data-ko="합동회사 윙 (Wing LLC) · 대표책임자 핫토리 이치다이 (HATTORI ICHIDAI)" data-ja="合同会社ウィング · 代表責任者 服部一大（HATTORI ICHIDAI）">합동회사 윙 (Wing LLC) · 대표책임자 핫토리 이치다이 (HATTORI ICHIDAI)</span><br>
+    <a href="https://2026webai-lab.github.io/newportfolio/" data-ko="메인 포트폴리오 (일본어)" data-ja="メインポートフォリオ（日本語）">메인 포트폴리오 (일본어)</a> · <a href="https://2026webai-lab.github.io/newportfolio/en.html">English</a>
   </div>
 </footer>
+
+<script>
+(function(){
+  var lang = 'ko';
+  var btn = document.getElementById('langToggle');
+  function apply(l){
+    lang = l;
+    document.documentElement.lang = (l === 'ko') ? 'ko' : 'ja';
+    var els = document.querySelectorAll('[data-ko]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].innerHTML = (l === 'ko') ? els[i].getAttribute('data-ko') : els[i].getAttribute('data-ja');
+    }
+    btn.textContent = (l === 'ko') ? '日本語' : '한국어';
+  }
+  btn.addEventListener('click', function(){ apply(lang === 'ko' ? 'ja' : 'ko'); });
+})();
+</script>
 </body>
 </html>
